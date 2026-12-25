@@ -1,0 +1,23 @@
+# Minor and patch updates are grouped into one PR per ecosystem; majors get their own PR.
+# The security groups are needed too: with only version-update groups, security updates open one PR per dependency.
+version: 2
+updates:
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    groups:
+      pub-minor-patch:
+        applies-to: version-updates
+        update-types:
+          - "minor"
+          - "patch"
+      pub-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
